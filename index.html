@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jordan Taibi - Portfolio</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Olive Green - Updated */
+            --olive-green: #7A9F35;
+            --olive-green-light: #8BA446;
+            --olive-green-dark: #556B2F;
+            
+            /* Dark Mode (Default) */
+            --charcoal: #0F0F0F;
+            --charcoal-dark: #050505;
+            --charcoal-light: #1A1A1A;
+            --charcoal-lighter: #252525;
+            --text-light: #FFFFFF;
+            --text-gray: #CCCCCC;
+            --text-muted: #999999;
+            --bg-primary: #0F0F0F;
+            --bg-secondary: #1A1A1A;
+            --bg-tertiary: #252525;
+            --nav-bg: rgba(15, 15, 15, 0.8);
+            --border-color: rgba(122, 159, 53, 0.1);
+        }
+        
+        /* Light Mode */
+        [data-theme="light"] {
+            --charcoal: #F5F5F5;
+            --charcoal-dark: #FFFFFF;
+            --charcoal-light: #E8E8E8;
+            --charcoal-lighter: #D0D0D0;
+            --text-light: #1A1A1A;
+            --text-gray: #4A4A4A;
+            --text-muted: #6A6A6A;
+            --bg-primary: #F5F5F5;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #E8E8E8;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --border-color: rgba(122, 159, 53, 0.2);
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 3rem;
+            z-index: 1001;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid var(--olive-green);
+            background: var(--bg-secondary);
+            color: var(--olive-green);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .theme-toggle:hover {
+            background: var(--olive-green);
+            color: var(--text-light);
+            transform: rotate(180deg);
+        }
+        
+        .theme-toggle-mobile {
+            display: none;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: -0.5px;
+        }
+        
+        nav .logo span {
+            color: var(--olive-green);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+            padding-right: 4rem;
+        }
+        
+        nav ul li a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        nav ul li a i {
+            font-size: 0.85rem;
+        }
+        
+        nav ul li a:hover {
+            color: var(--olive-green);
+        }
+        
+        nav ul li a:hover i {
+            color: var(--olive-green);
+        }
+        
+        nav ul li a.active {
+            color: var(--olive-green);
+        }
+        
+        nav ul li a.active i {
+            color: var(--olive-green);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--olive-green);
+        }
+        
+        .nav-linkedin {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--olive-green);
+            border-radius: 50%;
+            color: var(--olive-green);
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            background: var(--bg-secondary);
+        }
+        
+        .nav-linkedin:hover {
+            background: var(--olive-green);
+            color: var(--text-light);
+            transform: scale(1.1);
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 2px solid var(--olive-green);
+            color: var(--olive-green);
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            padding: 0;
+            transition: all 0.3s;
+        }
+        
+        .menu-toggle:hover {
+            background: var(--olive-green);
+            color: var(--text-light);
+        }
+        
+        .menu-toggle span {
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: currentColor;
+            transition: all 0.3s;
+        }
+        
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* Hero Section - Split Screen */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 0;
+            margin-top: 0;
+            position: relative;
+        }
+        
+        .hero-left {
+            padding: 8rem 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-right {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+        
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(107, 142, 35, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+        
+        .hero-content .name {
+            display: block;
+            color: var(--olive-green);
+            margin-top: 0.5rem;
+        }
+        
+        .hero-content .title {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+            max-width: 500px;
+            margin-bottom: 3rem;
+        }
+        
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            background: transparent;
+            color: var(--olive-green);
+            text-decoration: none;
+            border: 2px solid var(--olive-green);
+            border-radius: 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--olive-green);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+        
+        .cta-button:hover {
+            color: var(--text-light);
+            transform: translateX(5px);
+        }
+        
+        .cta-button:hover::before {
+            left: 0;
+        }
+        
+        .hero-visual {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-visual .geometric {
+            width: 400px;
+            height: 400px;
+            border: 2px solid var(--olive-green);
+            transform: rotate(45deg);
+            position: relative;
+            opacity: 0.3;
+        }
+        
+        .hero-visual .geometric::before,
+        .hero-visual .geometric::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--olive-green);
+        }
+        
+        .hero-visual .geometric::before {
+            transform: rotate(45deg);
+            opacity: 0.2;
+        }
+        
+        .hero-visual .geometric::after {
+            transform: rotate(-45deg);
+            opacity: 0.1;
+        }
+        
+        /* Sections */
+        section {
+            padding: 8rem 3rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            margin-bottom: 5rem;
+        }
+        
+        .section-number {
+            font-size: 1rem;
+            color: var(--olive-green);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .section-title i {
+            color: var(--olive-green);
+            font-size: 0.6em;
+        }
+        
+        /* About Section - Asymmetric */
+        .about {
+            background: var(--bg-secondary);
+            transition: background-color 0.3s;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+        
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-gray);
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+        
+        .about-text h3::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--olive-green);
+            margin-top: 1rem;
+        }
+        
+        .about-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--bg-tertiary);
+            background: var(--bg-primary);
+            transition: all 0.3s;
+        }
+        
+        .badge-item:hover {
+            border-color: var(--olive-green);
+            transform: translateX(5px);
+        }
+        
+        .badge-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            border: 2px solid var(--olive-green);
+            flex-shrink: 0;
+        }
+        
+        .badge-icon i {
+            font-size: 1.5rem;
+            color: var(--olive-green);
+        }
+        
+        .badge-content {
+            flex: 1;
+        }
+        
+        .badge-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--olive-green);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+        
+        .badge-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Experience Section - Timeline Style */
+        .experience {
+            position: relative;
+            background-color: var(--bg-primary);
+            transition: background-color 0.3s;
+        }
+        
+        .experience-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .experience-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: 200px;
+            top: 0;
+            bottom: -4rem;
+            width: 2px;
+            background: var(--bg-tertiary);
+            z-index: 0;
+        }
+        
+        .experience-item:last-child::before {
+            display: none;
+        }
+        
+        .experience-date {
+            text-align: right;
+            padding-top: 0.5rem;
+        }
+        
+        .experience-date .date-range {
+            font-size: 0.85rem;
+            color: var(--olive-green);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-date .date-duration {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .experience-item-content {
+            background: var(--bg-secondary);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border-left: 3px solid var(--olive-green);
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .experience-item:hover .experience-item-content {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            border-left-color: var(--olive-green);
+        }
+        
+        .experience-item::after {
+            content: '';
+            position: absolute;
+            left: 199px;
+            top: 0.8rem;
+            width: 12px;
+            height: 12px;
+            background: var(--olive-green);
+            border-radius: 50%;
+            border: 3px solid var(--bg-primary);
+            z-index: 2;
+        }
+        
+        .experience-item-content h3 {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .experience-item-content .company {
+            font-size: 1.1rem;
+            color: var(--olive-green);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        
+        .experience-item-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .experience-item-content ul li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        
+        .experience-item-content ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--olive-green);
+            font-weight: bold;
+        }
+        
+        /* Skills Section - Grid with Hover */
+        .skills {
+            background: var(--bg-secondary);
+            transition: background-color 0.3s;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .skill-card {
+            background: var(--bg-primary);
+            padding: 3rem 2rem;
+            border: 1px solid var(--bg-tertiary);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--olive-green);
+            transition: height 0.3s;
+        }
+        
+        .skill-card:hover {
+            border-color: var(--olive-green);
+            transform: translateY(-5px);
+        }
+        
+        .skill-card:hover::before {
+            height: 100%;
+        }
+        
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--olive-green);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .skill-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .skill-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        /* Certifications Section */
+        .certifications {
+            background: var(--bg-primary);
+            transition: background-color 0.3s;
+        }
+        
+        .certifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .cert-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--bg-tertiary);
+            border-left: 4px solid var(--olive-green);
+            transition: all 0.3s;
+        }
+        
+        .cert-item:hover {
+            border-color: var(--olive-green);
+            transform: translateX(5px);
+        }
+        
+        .cert-item i {
+            font-size: 2rem;
+            color: var(--olive-green);
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+        
+        .cert-item h3 {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .cert-item p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Education Section */
+        .education {
+            background: var(--bg-secondary);
+            transition: background-color 0.3s;
+        }
+        
+        .education-item {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--bg-tertiary);
+            border-left: 4px solid var(--olive-green);
+        }
+        
+        .education-item h3 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .education-item .company {
+            font-size: 1.1rem;
+            color: var(--olive-green);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .education-item .date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Contact Section - Centered */
+        .contact {
+            background: var(--bg-primary);
+            transition: background-color 0.3s;
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: auto;
+            padding: 2rem 0;
+        }
+        
+        .contact-message {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+        
+        .linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 3rem;
+            background: transparent;
+            color: var(--olive-green);
+            text-decoration: none;
+            border: 2px solid var(--olive-green);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .linkedin-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #0A66C2;
+            transition: left 0.3s;
+            z-index: -1;
+        }
+        
+        .linkedin-link:hover {
+            color: var(--text-light);
+            transform: translateX(5px);
+            border-color: #0A66C2;
+        }
+        
+        .linkedin-link:hover::before {
+            left: 0;
+        }
+        
+        .linkedin-link i {
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid var(--bg-tertiary);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            border-color: var(--olive-green);
+            color: var(--olive-green);
+            transform: translateY(-5px);
+        }
+        
+        .social-links a[href*="linkedin"] {
+            border-color: var(--olive-green);
+            color: var(--olive-green);
+        }
+        
+        .social-links a[href*="linkedin"]:hover {
+            border-color: #0A66C2;
+            color: var(--text-light);
+            background: #0A66C2;
+        }
+        
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .theme-toggle {
+                top: 1rem;
+                right: 1.5rem;
+                width: 32px;
+                height: 32px;
+            }
+            
+            nav ul {
+                padding-right: 0;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-right {
+                display: none;
+            }
+            
+            .hero-left {
+                padding: 10rem 2rem 4rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+        }
+        
+        @media (max-width: 768px) {
+            .theme-toggle {
+                display: none;
+            }
+            
+            .theme-toggle-mobile {
+                display: block;
+            }
+            
+            .theme-toggle-mobile-btn {
+                width: 100%;
+                padding: 1rem 1.5rem;
+                background: transparent;
+                border: none;
+                color: var(--text-gray);
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                font-family: 'Space Grotesk', sans-serif;
+                font-weight: 500;
+                border-bottom: 1px solid var(--bg-tertiary);
+                transition: all 0.3s;
+            }
+            
+            .theme-toggle-mobile-btn:hover {
+                color: var(--olive-green);
+                background: var(--bg-secondary);
+            }
+            
+            .theme-toggle-mobile-btn i {
+                font-size: 0.85rem;
+            }
+            
+            nav {
+                padding: 0.75rem 0;
+            }
+            
+            nav .container {
+                padding: 0 1rem;
+                position: relative;
+            }
+            
+            nav .logo {
+                font-size: 1rem;
+            }
+            
+            .menu-toggle {
+                display: flex;
+                position: relative;
+                z-index: 1002;
+            }
+            
+            .nav-linkedin {
+                display: none;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--nav-bg);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+                border-bottom: 1px solid var(--border-color);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease-out;
+                opacity: 0;
+                pointer-events: none;
+            }
+            
+            nav ul.active {
+                max-height: 500px;
+                padding: 1rem 0;
+                opacity: 1;
+                pointer-events: all;
+            }
+            
+            nav ul li {
+                width: 100%;
+            }
+            
+            nav ul li a {
+                padding: 1rem 1.5rem;
+                font-size: 0.9rem;
+                gap: 0.5rem;
+                display: flex;
+                width: 100%;
+                border-bottom: 1px solid var(--bg-tertiary);
+            }
+            
+            nav ul li:last-child a,
+            nav ul li.theme-toggle-mobile:last-child .theme-toggle-mobile-btn {
+                border-bottom: none;
+            }
+            
+            nav ul li a:hover {
+                background: var(--bg-secondary);
+            }
+            
+            nav ul li a i {
+                font-size: 0.85rem;
+            }
+            
+            .hero-left {
+                padding: 8rem 1.5rem 3rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content .title {
+                font-size: 1rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 0.85rem;
+            }
+            
+            section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-title i {
+                font-size: 0.5em;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-text h3 {
+                font-size: 1.5rem;
+            }
+            
+            .about-badges {
+                gap: 1rem;
+            }
+            
+            .badge-item {
+                padding: 1.2rem;
+                gap: 1rem;
+            }
+            
+            .badge-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .badge-icon i {
+                font-size: 1.2rem;
+            }
+            
+            .badge-number {
+                font-size: 1.5rem;
+            }
+            
+            .badge-label {
+                font-size: 0.8rem;
+            }
+            
+            .experience-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .experience-item::before {
+                display: none;
+            }
+            
+            .experience-item::after {
+                display: none;
+            }
+            
+            .experience-date {
+                text-align: left;
+                padding-top: 0;
+            }
+            
+            .experience-item-content {
+                padding: 1.5rem;
+            }
+            
+            .experience-item h3 {
+                font-size: 1.4rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .skill-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .skill-card i {
+                font-size: 2rem;
+            }
+            
+            .skill-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .contact-message {
+                font-size: 1rem;
+            }
+            
+            .linkedin-link {
+                padding: 1.2rem 2rem;
+                font-size: 0.85rem;
+                gap: 1rem;
+            }
+            
+            footer {
+                padding: 2rem 1.5rem;
+            }
+            
+            .social-links {
+                gap: 1.5rem;
+            }
+            
+            .social-links a {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav ul li a {
+                font-size: 0.85rem;
+                padding: 0.9rem 1.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            .badge-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            .badge-icon {
+                margin: 0 auto;
+            }
+            
+            .experience-item {
+                padding: 1.5rem 1rem;
+            }
+            
+            .skill-card {
+                padding: 1.5rem 1rem;
+            }
+            
+            .cert-item {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .cert-item i {
+                font-size: 1.5rem;
+            }
+            
+            .cert-item h3 {
+                font-size: 1.1rem;
+            }
+            
+            .education-item {
+                padding: 2rem 1.5rem;
+            }
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">JT<span>.</span></div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul id="navMenu">
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+                <li><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></li>
+                <li><a href="#skills"><i class="fas fa-clipboard-check"></i> Skills</a></li>
+                <li><a href="#certifications"><i class="fas fa-award"></i> Certifications</a></li>
+                <li><a href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li class="theme-toggle-mobile">
+                    <button class="theme-toggle-mobile-btn" id="themeToggleMobile" aria-label="Toggle theme">
+                        <i class="fas fa-moon" id="themeIconMobile"></i>
+                        <span>Theme</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-left">
+            <div class="hero-content">
+                <h1><span class="name">Jordan Taibi</span></h1>
+                <p class="title">Manufacturing Excellence</p>
+                <p>Driving operational excellence through strategic leadership, process optimization, and continuous improvement in manufacturing environments.</p>
+                <a href="https://www.linkedin.com/in/jordan-taibi-048334b6/" target="_blank" rel="noopener noreferrer" class="cta-button">
+                    Connect <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-visual">
+                <div class="geometric"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <h2 class="section-title"><i class="fas fa-user"></i> About</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Manufacturing Operations Executive</h3>
+                    <p>Manufacturing operations executive with 18 years driving safety culture transformation, operational excellence, and P&L performance across union and non-union facilities. Expert in driving measurable improvements in quality, throughput, and financial performance while building engaged, high-performing teams.</p>
+                    <p>My approach combines strategic thinking with hands-on leadership, ensuring that operational excellence is achieved while maintaining a focus on safety, quality, and employee development.</p>
+                    <p>I specialize in lean manufacturing principles, supply chain optimization, and implementing continuous improvement initiatives that drive measurable business outcomes.</p>
+                </div>
+                <div class="about-badges">
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="badge-content">
+                            <div class="badge-number" id="yearsExperience"></div>
+                            <div class="badge-label">Years Experience</div>
+                        </div>
+                    </div>
+                    
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="badge-content">
+                            <div class="badge-number">100+</div>
+                            <div class="badge-label">Team Members Led</div>
+                        </div>
+                    </div>
+                    
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="badge-content">
+                            <div class="badge-number">50+</div>
+                            <div class="badge-label">Projects Completed</div>
+                        </div>
+                    </div>
+                    
+                    <div class="badge-item">
+                        <div class="badge-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="badge-content">
+                            <div class="badge-number">10+</div>
+                            <div class="badge-label">Certifications</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Experience</h2>
+            </div>
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <div class="experience-date">
+                        <div class="date-range">Jan 2024 - Present</div>
+                        <div class="date-duration">1+ years</div>
+                    </div>
+                    <div class="experience-item-content">
+                        <h3>Plant Manager</h3>
+                        <p class="company">Trivium Packaging</p>
+                        <ul>
+                            <li>Direct all manufacturing operations for metal food container production facility with union workforce</li>
+                            <li>Delivered $9.0M EBITDA, exceeding target by 54% through material substitution, inventory reduction, and labor optimization</li>
+                            <li>Earned North America safety award by eliminating lost-time accidents (zero LTA) through process-based risk mitigation</li>
+                            <li>Achieved 99.7% First Time Right with zero PPM/claims over 3-year period through process control and specification management</li>
+                            <li>Managed $2.0M annual cashflow improvement initiatives through material conversion, schedule optimization, and supply chain monitoring</li>
+                            <li>Reduced critical specifications to 50% of industry standards through product tolerance optimization, securing 4-year customer contract extension</li>
+                            <li>Delivered 66% scrap reduction on strategic production line through systematic A3 problem-solving methodology</li>
+                            <li>Increased employee engagement to 92% participation in satisfaction surveys, a 4-year plant record</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="experience-date">
+                        <div class="date-range">Feb 2023 - Dec 2023</div>
+                        <div class="date-duration">11 months</div>
+                    </div>
+                    <div class="experience-item-content">
+                        <h3>Assistant Plant Manager</h3>
+                        <p class="company">Trivium Packaging</p>
+                        <ul>
+                            <li>Managed plant operations with 5 direct reports and 11 indirect reports across multiple shifts</li>
+                            <li>Led facility to zero customer complaints for two consecutive years through quality management and process control</li>
+                            <li>Built leadership engagement programs focused on coaching, feedback, and professional development</li>
+                            <li>Implemented engineering projects yielding material flexibility solutions and cost reduction</li>
+                            <li>Defined cost control initiatives optimizing plant budget through conversion cost management</li>
+                            <li>Directed Hoshin Kanri strategic planning tied to budget targets for maximized EBITDA performance</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="experience-date">
+                        <div class="date-range">Jun 2020 - Jan 2023</div>
+                        <div class="date-duration">2.5 years</div>
+                    </div>
+                    <div class="experience-item-content">
+                        <h3>Central Change Agent, Business Transformation</h3>
+                        <p class="company">Trivium Packaging</p>
+                        <ul>
+                            <li>Trained by McKinsey in Operational Excellence Diagnostic methodology and implementation frameworks</li>
+                            <li>Led 5 transformation projects internally across North American and South American facilities</li>
+                            <li>Co-designed and implemented Trivium Business System for North America with Lean Coaching Consulting</li>
+                            <li>Coached safety, quality, labor, logistics, and operational performance improvements across 7 NA and SA plants</li>
+                            <li>Delivered cost reduction and operational restructuring initiatives through systematic problem-solving methodologies</li>
+                            <li>Managed business-critical projects addressing customer quality issues and throughput constraints across multi-plant network</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="experience-date">
+                        <div class="date-range">Dec 2015 - Jun 2020</div>
+                        <div class="date-duration">4.5 years</div>
+                    </div>
+                    <div class="experience-item-content">
+                        <h3>Continuous Improvement Champion (Shift Manager)</h3>
+                        <p class="company">Ardagh Group</p>
+                        <ul>
+                            <li>Led BRC (Food Safety Program) implementation and managed yearly recertification process</li>
+                            <li>Audited ISO 14001 standards ensuring total environmental compliance</li>
+                            <li>Analyzed maintenance data for preventive maintenance optimization and cost reduction</li>
+                            <li>Managed throughput, quality, training, and maintenance for multiple production crews</li>
+                            <li>Served as backup production manager with full operational accountability</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <h2 class="section-title"><i class="fas fa-clipboard-check"></i> Skills</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Operational Excellence</h3>
+                    <p>Lean Manufacturing, Six Sigma, Hoshin Kanri Strategic Planning, A3 Problem Solving, TPM, Process Control</p>
+                </div>
+                
+                <div class="skill-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Safety & Quality</h3>
+                    <p>BRC Food Safety Certification, ISO 14001 Environmental Compliance, Process-Based Risk Mitigation, Zero Defect Manufacturing</p>
+                </div>
+                
+                <div class="skill-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Financial & P&L</h3>
+                    <p>EBITDA Optimization, Material Cost Control, Inventory Reduction, Conversion Cost Analysis, Capital Project ROI</p>
+                </div>
+                
+                <div class="skill-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Leadership</h3>
+                    <p>Union and Non-Union Facility Management, Change Management, Employee Engagement, Leadership Development, Coaching</p>
+                </div>
+                
+                <div class="skill-card">
+                    <i class="fas fa-industry"></i>
+                    <h3>Industry Expertise</h3>
+                    <p>Metal Food Container Production, Aluminum Aerosol Manufacturing, High-Speed Packaging Equipment, Multi-Plant Operations</p>
+                </div>
+                
+                <div class="skill-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Continuous Improvement</h3>
+                    <p>Root Cause Analysis, Capacity Planning, Throughput Optimization, Statistical Quality Management, Customer Claims Management</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <h2 class="section-title"><i class="fas fa-award"></i> Certifications & Training</h2>
+            </div>
+            <div class="certifications-list">
+                <div class="cert-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h3>McKinsey Operational Excellence Diagnostic Training</h3>
+                        <p>Operational Excellence Diagnostic methodology and implementation frameworks</p>
+                    </div>
+                </div>
+                
+                <div class="cert-item">
+                    <i class="fas fa-certificate"></i>
+                    <div>
+                        <h3>Trivium Business System Design and Implementation</h3>
+                        <p>Lean Coaching Consulting - Co-designed and implemented for North America</p>
+                    </div>
+                </div>
+                
+                <div class="cert-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h3>BRC Food Safety Program Lead Implementation</h3>
+                        <p>Led implementation and managed yearly recertification process</p>
+                    </div>
+                </div>
+                
+                <div class="cert-item">
+                    <i class="fas fa-leaf"></i>
+                    <div>
+                        <h3>ISO 14001 Environmental Auditing</h3>
+                        <p>Ensured total environmental compliance through standard auditing</p>
+                    </div>
+                </div>
+                
+                <div class="cert-item">
+                    <i class="fas fa-medal"></i>
+                    <div>
+                        <h3>Eagle Scout, Assistant Scout Master</h3>
+                        <p>Scouting America - Leadership and community service</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+            </div>
+            <div class="education-item">
+                <h3>Associate of Arts, Business Management</h3>
+                <p class="company">Jefferson Community College</p>
+                <p class="date">2008</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">06</div>
+                <h2 class="section-title"><i class="fas fa-envelope"></i> Get In Touch</h2>
+            </div>
+            <div class="contact-content">
+                <p class="contact-message">Let's connect and discuss how we can work together.</p>
+                <a href="https://www.linkedin.com/in/jordan-taibi-048334b6/" target="_blank" rel="noopener noreferrer" class="linkedin-link">
+                    <i class="fab fa-linkedin"></i>
+                    Connect on LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; <span id="currentYear"></span> Jordan Taibi. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link or section
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Close menu when clicking on any section (for smooth scroll)
+        document.querySelectorAll('section[id]').forEach(section => {
+            section.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+        
+        // Also close menu after smooth scroll completes
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            if (window.innerWidth <= 768) {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                }, 300);
+            }
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+        const themeIconMobile = document.getElementById('themeIconMobile');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to dark mode
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+        
+        function toggleTheme() {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+        
+        if (themeToggle) {
+            themeToggle.addEventListener('click', toggleTheme);
+        }
+        
+        if (themeToggleMobile) {
+            themeToggleMobile.addEventListener('click', toggleTheme);
+        }
+        
+        function updateThemeIcon(theme) {
+            if (theme === 'light') {
+                if (themeIcon) {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                }
+                if (themeIconMobile) {
+                    themeIconMobile.classList.remove('fa-moon');
+                    themeIconMobile.classList.add('fa-sun');
+                }
+            } else {
+                if (themeIcon) {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                }
+                if (themeIconMobile) {
+                    themeIconMobile.classList.remove('fa-sun');
+                    themeIconMobile.classList.add('fa-moon');
+                }
+            }
+        }
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Calculate years of experience since 2007
+        const startYear = 2007;
+        const currentYear = new Date().getFullYear();
+        const yearsExperience = currentYear - startYear;
+        document.getElementById('yearsExperience').textContent = yearsExperience + '+';
+        
+        // Active navigation highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav ul li a[href^="#"]');
+        
+        function updateActiveNav() {
+            let current = '';
+            const scrollPosition = window.pageYOffset + 200;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    current = sectionId;
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href');
+                if (href === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveNav);
+        window.addEventListener('load', updateActiveNav);
+    </script>
+</body>
+</html>
